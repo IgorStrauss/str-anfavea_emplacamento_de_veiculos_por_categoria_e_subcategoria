@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "anfavea-analise-exploratoria-veiculos"
+version = "0.1.0"
+description = "Análise explorando arquivo xlsx quanto ao emplacamento de veículos automotores por categorias e sub categorias."
+authors = ["Igor Marques <engenheirostrauss2@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pytest = "^9.0.2"
+taskipy = "^1.14.1"
+isort = "^7.0.0"
+ruff = "^0.14.10"
+black = "^25.12.0"
+requests = "^2.32.5"
+pandas = "^2.3.3"
+xlrd = "^2.0.2"
+openpyxl = "^3.1.5"
+pyspark = "^4.1.0"
+
+
+[tool.poetry.group.dev.dependencies]
+ipykernel = "^7.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+pythonpath = "."
+addopts = '-p no:warnings'
+
+[tool.ruff]
+line-length = 79
+extend-exclude = ['migrations']
+
+[tool.ruff.lint]
+preview = true
+select = ['I', 'F', 'E', 'W', 'PL', 'PT']
+ignore = ['E501']
+
+[tool.ruff.format]
+preview = true
+
+[tool.taskipy.tasks]
+lint = 'ruff check . && ruff check . --diff'
+format = 'isort . && ruff check . --fix && ruff format .'
+test = 'pytest -s -x -vv'
+isort = 'isort .'
+
+[tool.isort]
+profile = "black"
+known_third_party = ["some_third_party_library"]
